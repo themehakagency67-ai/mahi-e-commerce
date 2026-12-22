@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahi E-Commerce | Premium Web Development Products</title>
+    <meta name="description" content="Mahi E-Commerce - Premium Web Development Templates, Themes, Scripts & Tools">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f5ff;
+            --secondary: #ff00aa;
+            --accent: #7b2cbf;
+            --bg-dark: #0a0a0f;
+            --bg-card: rgba(20, 20, 35, 0.75);
+            --text: #e8e8f0;
+            --text-muted: #a0a0b8;
+            --success: #00ff88;
+            --glow: 0 0 20px rgba(0, 245, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(0, 245, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(255, 0, 170, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(123, 44, 191, 0.05) 0%, transparent 70%),
+                var(--bg-dark);
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-particle 15s infinite linear;
+        }
+
+        @keyframes float-particle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 5%;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 245, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 0.7rem 5%;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 5% 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 50%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(0, 245, 255, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #00b8c4);
+            color: #000;
+            box-shadow: 0 0 25px rgba(0, 245, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 10px 40px rgba(0, 245, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 245, 255, 0.1);
+            transform: translateY(-4px);
+            box-shadow: 0 0 25px rgba(0, 245, 255, 0.3);
+        }
+
+        /* 3D Floating Cubes */
+        .cube-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            perspective: 1000px;
+            pointer-events: none;
+        }
+
+        .cube {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            transform-style: preserve-3d;
+            animation: rotateCube 20s infinite linear;
+        }
+
+        .cube:nth-child(1) { top: 15%; left: 10%; animation-duration: 25s; }
+        .cube:nth-child(2) { top: 60%; left: 85%; animation-duration: 18s; animation-direction: reverse; }
+        .cube:nth-child(3) { top: 25%; left: 80%; animation-duration: 22s; }
+        .cube:nth-child(4) { top: 70%; left: 15%; animation-duration: 28s; animation-direction: reverse; }
+
+        .cube-face {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .cube-face.front  { transform: translateZ(30px); }
+        .cube-face.back   { transform: rotateY(180deg) translateZ(30px); }
+        .cube-face.left   { transform: rotateY(-90deg) translateZ(30px); }
+        .cube-face.right  { transform: rotateY(90deg) translateZ(30px); }
+        .cube-face.top    { transform: rotateX(90deg) translateZ(30px); }
+        .cube-face.bottom { transform: rotateX(-90deg) translateZ(30px); }
+
+        @keyframes rotateCube {
+            from { transform: rotateX(0) rotateY(0); }
+            to { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 10px 22px;
+            border-radius: 30px;
+            background: var(--bg-card);
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary), #00b8c4);
+            color: #000;
+            border-color: transparent;
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 245, 255, 0.12);
+            backdrop-filter: blur(12px);
+            transition: all 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 1px;
+            background: linear-gradient(135deg, transparent, rgba(0, 245, 255, 0.3), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px) rotateX(5deg) rotateY(-5deg);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(0, 245, 255, 0.15);
+            border-color: rgba(0, 245, 255, 0.35);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-img {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.08), rgba(255, 0, 170, 0.08));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.05), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+
+        .product-card:hover .product-img::after {
+            left: 100%;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, var(--secondary), #ff0066);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            z-index: 2;
+        }
+
+        .product-info {
+            padding: 1.4rem;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .buy-btn {
+            background: linear-gradient(135deg, var(--primary), #00b8c4);
+            color: #000;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.5);
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5);
+            z-index: 999;
+            transition: all 0.3s ease;
+            animation: pulse-wa 2s infinite;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.15);
+            box-shadow: 0 8px 35px rgba(37, 211, 102, 0.7);
+        }
+
+        .whatsapp-float svg {
+            width: 36px;
+            height: 36px;
+            fill: white;
+        }
+
+        @keyframes pulse-wa {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+            70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(180deg, transparent, rgba(0, 245, 255, 0.03));
+            border-radius: 30px;
+            padding: 60px 40px;
+            margin-top: 40px;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+        }
+
+        .contact-detail span {
+            width: 45px;
+            height: 45px;
+            background: rgba(0, 245, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 245, 255, 0.15);
+        }
+
+        .form-group {
+            margin-bottom: 1.3rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 245, 255, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 245, 255, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(5, 5, 10, 0.9);
+            border-top: 1px solid rgba(0, 245, 255, 0.1);
+            padding: 50px 5% 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 350px;
+        }
+
+        .footer-links h4 {
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-brand p {
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 15, 0.98);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+                border-bottom: 1px solid rgba(0, 245, 255, 0.15);
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .mobile-toggle {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        /* Search */
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto 2.5rem;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 50px 14px 20px;
+            background: var(--bg-card);
+            border: 1px solid rgba(0, 245, 255, 0.25);
+            border-radius: 50px;
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
+        }
+
+        .search-box svg {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            fill: var(--text-muted);
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span>⚡</span> Mahi E-Commerce
+            </a>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="https://wa.me/923717484493?text=Hi%20Mahi%20E-Commerce!%20I%20want%20to%20know%20more%20about%20your%20products." target="_blank">WhatsApp</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="cube-container">
+            <div class="cube">
+                <div class="cube-face front"></div>
+                <div class="cube-face back"></div>
+                <div class="cube-face left"></div>
+                <div class="cube-face right"></div>
+                <div class="cube-face top"></div>
+                <div class="cube-face bottom"></div>
+            </div>
+            <div class="cube">
+                <div class="cube-face front"></div>
+                <div class="cube-face back"></div>
+                <div class="cube-face left"></div>
+                <div class="cube-face right"></div>
+                <div class="cube-face top"></div>
+                <div class="cube-face bottom"></div>
+            </div>
+            <div class="cube">
+                <div class="cube-face front"></div>
+                <div class="cube-face back"></div>
+                <div class="cube-face left"></div>
+                <div class="cube-face right"></div>
+                <div class="cube-face top"></div>
+                <div class="cube-face bottom"></div>
+            </div>
+            <div class="cube">
+                <div class="cube-face front"></div>
+                <div class="cube-face back"></div>
+                <div class="cube-face left"></div>
+                <div class="cube-face right"></div>
+                <div class="cube-face top"></div>
+                <div class="cube-face bottom"></div>
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <h1>Premium Web Development Products</h1>
+            <p>Discover 50+ high-quality templates, themes, scripts & tools for modern web development. Instant delivery via WhatsApp.</p>
+            <div class="hero-btns">
+                <a href="#products" class="btn btn-primary">🛒 Shop Now</a>
+                <a href="https://wa.me/923717484493?text=Hi%20Mahi%20E-Commerce!%20I%20want%20to%20discuss%20a%20custom%20project." target="_blank" class="btn btn-secondary">💬 Chat on WhatsApp</a>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Digital Delivery</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products">
+        <div class="section-title">
+            <h2>Our Products</h2>
+            <p>Premium digital products for web developers & agencies</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search products...">
+            <svg viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="templates">Templates</button>
+            <button class="filter-btn" data-filter="themes">Themes</button>
+            <button class="filter-btn" data-filter="scripts">Scripts</button>
+            <button class="filter-btn" data-filter="tools">Tools</button>
+            <button class="filter-btn" data-filter="ui">UI Kits</button>
+            <button class="filter-btn" data-filter="courses">Courses</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be injected by JS -->
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="contact-section">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Have a question or custom request? Reach out!</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>We're here to help you with all your web development product needs. Message us anytime on WhatsApp for instant support.</p>
+                    
+                    <div class="contact-detail">
+                        <span>📱</span>
+                        <div>
+                            <strong>WhatsApp</strong><br>
+                            <a href="https://wa.me/923717484493" target="_blank" style="color:var(--primary)">0371-7484493</a>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <span>✉️</span>
+                        <div>
+                            <strong>Email</strong><br>
+                            <a href="mailto:mahamwebexpert980@gmail.com" style="color:var(--primary)">mahamwebexpert980@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <span>🌐</span>
+                        <div>
+                            <strong>Store</strong><br>
+                            Mahi E-Commerce
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm" action="mailto:mahamwebexpert980@gmail.com" method="POST" enctype="text/plain">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="Name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="Email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="Subject" required placeholder="What is this about?">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="Message" required placeholder="Write your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message 🚀</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo"><span>⚡</span> Mahi E-Commerce</a>
+                <p>Your one-stop shop for premium web development templates, themes, scripts, and tools. Quality digital products delivered instantly.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="https://wa.me/923717484493" target="_blank">WhatsApp Chat</a></li>
+                    <li><a href="mailto:mahamwebexpert980@gmail.com">Email Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Mahi E-Commerce. All rights reserved. | Built with ❤️ for developers</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/923717484493?text=Hi%20Mahi%20E-Commerce!%20I%20need%20help%20with%20a%20product." 
+       class="whatsapp-float" 
+       target="_blank" 
+       title="Chat on WhatsApp"
+       aria-label="WhatsApp">
+        <svg viewBox="0 0 32 32">
+            <path d="M16.004 0h-.008C7.174 0 0 7.176 0 16.004c0 3.5 1.128 6.744 3.046 9.378L1.06 31.086l5.918-1.954A15.92 15.92 0 0016.004 32C24.826 32 32 24.822 32 15.996 32 7.176 24.826 0 16.004 0zm9.288 22.57c-.39 1.1-1.936 2.01-3.184 2.278-.848.18-1.954.324-5.68-1.22-4.768-1.972-7.84-6.84-8.078-7.156-.23-.316-1.92-2.556-1.92-4.874 0-2.318 1.214-3.46 1.644-3.934.39-.43.85-.538 1.134-.538.284 0 .568.002.816.014.262.012.612-.1.958.73.39.94 1.324 3.24 1.44 3.476.116.236.194.512.038.826-.15.314-.226.51-.446.784-.22.274-.462.612-.66.822-.22.236-.45.492-.194.964.256.472 1.14 1.88 2.446 3.046 1.68 1.5 3.096 1.968 3.536 2.19.44.222.696.186.952-.112.256-.298 1.1-1.28 1.394-1.72.294-.44.588-.366.99-.22.406.146 2.572 1.214 3.012 1.434.44.22.734.33.842.512.11.182.11 1.054-.28 2.154z"/>
+        </svg>
+    </a>
+
+    <script>
+        // ========== PRODUCTS DATA (50 Web Development Products) ==========
+        const products = [
+            { id: 1, title: "Modern Portfolio Template", category: "templates", desc: "Responsive personal portfolio with dark mode & animations", price: 15, emoji: "🎨", badge: "Popular" },
+            { id: 2, title: "SaaS Landing Page Pro", category: "templates", desc: "High-converting SaaS landing page with pricing tables", price: 25, emoji: "🚀", badge: "Hot" },
+            { id: 3, title: "E-Commerce HTML Kit", category: "templates", desc: "Complete e-commerce storefront with cart functionality", price: 35, emoji: "🛒" },
+            { id: 4, title: "Agency Website Template", category: "templates", desc: "Professional digital agency multi-page template", price: 22, emoji: "💼" },
+            { id: 5, title: "Blog Magazine Template", category: "templates", desc: "Clean magazine-style blog with categories & search", price: 18, emoji: "📰" },
+            { id: 6, title: "Restaurant Menu Site", category: "templates", desc: "Beautiful food menu website with online ordering UI", price: 20, emoji: "🍕" },
+            { id: 7, title: "Real Estate Listing", category: "templates", desc: "Property listing template with filters & map view", price: 28, emoji: "🏠" },
+            { id: 8, title: "Crypto Dashboard UI", category: "templates", desc: "Modern crypto trading dashboard with charts", price: 32, emoji: "📈", badge: "New" },
+            { id: 9, title: "Education LMS Template", category: "templates", desc: "Learning management system frontend template", price: 30, emoji: "🎓" },
+            { id: 10, title: "Fitness Gym Website", category: "templates", desc: "Gym & fitness center website with class schedules", price: 19, emoji: "💪" },
+
+            { id: 11, title: "WordPress Business Theme", category: "themes", desc: "Multipurpose WordPress theme with Elementor support", price: 45, emoji: "🧩", badge: "Best Seller" },
+            { id: 12, title: "WooCommerce Fashion Theme", category: "themes", desc: "Stylish fashion store theme for WooCommerce", price: 55, emoji: "👗" },
+            { id: 13, title: "WordPress Blog Theme", category: "themes", desc: "Minimalist blogging theme optimized for SEO", price: 29, emoji: "✍️" },
+            { id: 14, title: "Shopify Digital Theme", category: "themes", desc: "Premium Shopify theme for digital product stores", price: 60, emoji: "💎" },
+            { id: 15, title: "Ghost Blog Theme", category: "themes", desc: "Clean & fast Ghost CMS theme for writers", price: 25, emoji: "👻" },
+            { id: 16, title: "React Admin Theme", category: "themes", desc: "Full-featured React admin dashboard theme", price: 48, emoji: "⚙️" },
+            { id: 17, title: "Next.js SaaS Theme", category: "themes", desc: "Production-ready Next.js SaaS starter theme", price: 65, emoji: "⚡", badge: "Pro" },
+            { id: 18, title: "Vue.js Dashboard Theme", category: "themes", desc: "Beautiful Vue 3 admin dashboard with Tailwind", price: 42, emoji: "💚" },
+
+            { id: 19, title: "JavaScript Form Validator", category: "scripts", desc: "Lightweight form validation library with custom rules", price: 12, emoji: "✅" },
+            { id: 20, title: "Image Lazy Load Script", category: "scripts", desc: "Performance-focused image lazy loading solution", price: 8, emoji: "🖼️" },
+            { id: 21, title: "Modal & Popup Library", category: "scripts", desc: "Customizable modal dialogs and popup system", price: 14, emoji: "💬" },
+            { id: 22, title: "Scroll Animation JS", category: "scripts", desc: "Smooth scroll-triggered animations library", price: 16, emoji: "✨" },
+            { id: 23, title: "Cookie Consent Banner", category: "scripts", desc: "GDPR compliant cookie consent script", price: 10, emoji: "🍪" },
+            { id: 24, title: "Dark Mode Toggle Script", category: "scripts", desc: "Easy dark/light mode switcher with localStorage", price: 7, emoji: "🌙" },
+            { id: 25, title: "Infinite Scroll Script", category: "scripts", desc: "Smooth infinite scroll for blogs & feeds", price: 11, emoji: "♾️" },
+            { id: 26, title: "Toast Notification JS", category: "scripts", desc: "Beautiful toast alerts & notifications library", price: 9, emoji: "🔔" },
+            { id: 27, title: "Parallax Scrolling Effect", category: "scripts", desc: "Lightweight parallax scroll effects", price: 13, emoji: "🌊" },
+            { id: 28, title: "Countdown Timer Script", category: "scripts", desc: "Customizable countdown timer for launches", price: 8, emoji: "⏱️" },
+
+            { id: 29, title: "CSS Grid Generator Tool", category: "tools", desc: "Visual CSS Grid layout generator with export", price: 18, emoji: "📐" },
+            { id: 30, title: "Color Palette Generator", category: "tools", desc: "Generate beautiful color schemes for projects", price: 12, emoji: "🎨" },
+            { id: 31, title: "Font Pairing Tool", category: "tools", desc: "Find perfect font combinations for websites", price: 10, emoji: "🔤" },
+            { id: 32, title: "Responsive Tester Tool", category: "tools", desc: "Test website responsiveness across devices", price: 15, emoji: "📱" },
+            { id: 33, title: "SEO Meta Tags Generator", category: "tools", desc: "Generate optimized meta tags for any page", price: 9, emoji: "🔍" },
+            { id: 34, title: "Gradient Background Maker", category: "tools", desc: "Create stunning CSS gradients visually", price: 8, emoji: "🌈" },
+            { id: 35, title: "SVG Icon Optimizer", category: "tools", desc: "Optimize and clean SVG icons batch tool", price: 14, emoji: "✂️" },
+            { id: 36, title: "Code Snippet Manager", category: "tools", desc: "Save and organize your code snippets", price: 20, emoji: "📋" },
+
+            { id: 37, title: "Glassmorphism UI Kit", category: "ui", desc: "50+ glassmorphic components for modern UIs", price: 28, emoji: "🪟", badge: "Trending" },
+            { id: 38, title: "Neumorphism Components", category: "ui", desc: "Soft UI neumorphic buttons, cards & forms", price: 22, emoji: "🔘" },
+            { id: 39, title: "Animated Button Pack", category: "ui", desc: "100+ ready-to-use animated CSS buttons", price: 15, emoji: "🎯" },
+            { id: 40, title: "Form Elements UI Kit", category: "ui", desc: "Complete form components with validation states", price: 19, emoji: "📝" },
+            { id: 41, title: "Dashboard Widgets Pack", category: "ui", desc: "Charts, cards, tables & stats widgets", price: 35, emoji: "📊" },
+            { id: 42, title: "Mobile App UI Kit", category: "ui", desc: "Figma + HTML mobile app interface kit", price: 40, emoji: "📲" },
+            { id: 43, title: "Icon Pack - 500 Icons", category: "ui", desc: "Premium line icons in SVG & PNG formats", price: 18, emoji: "⭐" },
+            { id: 44, title: "Loading Spinners Pack", category: "ui", desc: "30+ beautiful CSS & SVG loading animations", price: 10, emoji: "⏳" },
+
+            { id: 45, title: "HTML & CSS Mastery", category: "courses", desc: "Complete beginner to advanced HTML/CSS course", price: 49, emoji: "📚" },
+            { id: 46, title: "JavaScript Essentials", category: "courses", desc: "Modern JavaScript from fundamentals to advanced", price: 59, emoji: "💛" },
+            { id: 47, title: "React Complete Guide", category: "courses", desc: "Build real projects with React & Next.js", price: 79, emoji: "⚛️", badge: "Top Rated" },
+            { id: 48, title: "Tailwind CSS Pro", category: "courses", desc: "Master utility-first CSS with real projects", price: 39, emoji: "💨" },
+            { id: 49, title: "Full Stack Web Dev", category: "courses", desc: "MERN stack complete web development bootcamp", price: 99, emoji: "🔥", badge: "Best Value" },
+            { id: 50, title: "UI/UX Design for Devs", category: "courses", desc: "Design principles & Figma for developers", price: 45, emoji: "🎭" }
+        ];
+
+        // ========== RENDER PRODUCTS ==========
+        const grid = document.getElementById('productsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderProducts(list) {
+            grid.innerHTML = '';
+            if (list.length === 0) {
+                grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:40px;">No products found.</p>';
+                return;
+            }
+            list.forEach(p => {
+                const waMsg = encodeURIComponent(`Hi Mahi E-Commerce! 👋\n\nI want to buy:\n*${p.title}*\nPrice: $${p.price}\n\nPlease share payment details.`);
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.dataset.category = p.category;
+                card.innerHTML = `
+                    <div class="product-img">
+                        ${p.emoji}
+                        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${p.category}</div>
+                        <h3 class="product-title">${p.title}</h3>
+                        <p class="product-desc">${p.desc}</p>
+                        <div class="product-footer">
+                            <div class="product-price">$${p.price}</div>
+                            <a href="https://wa.me/923717484493?text=${waMsg}" target="_blank" class="buy-btn">
+                                Buy Now 💬
+                            </a>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Initial render
+        renderProducts(products);
+
+        // Search
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            let filtered = products.filter(p => 
+                p.title.toLowerCase().includes(term) || 
+                p.desc.toLowerCase().includes(term) ||
+                p.category.toLowerCase().includes(term)
+            );
+            if (activeFilter !== 'all') {
+                filtered = filtered.filter(p => p.category === activeFilter);
+            }
+            renderProducts(filtered);
+        });
+
+        // Filter buttons
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                const term = searchInput.value.toLowerCase();
+                let filtered = products;
+                if (filter !== 'all') {
+                    filtered = products.filter(p => p.category === filter);
+                }
+                if (term) {
+                    filtered = filtered.filter(p => 
+                        p.title.toLowerCase().includes(term) || 
+                        p.desc.toLowerCase().includes(term)
+                    );
+                }
+                renderProducts(filtered);
+            });
+        });
+
+        // ========== PARTICLES ==========
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 15) + 's';
+            particle.style.width = particle.style.height = (2 + Math.random() * 3) + 'px';
+            particlesContainer.appendChild(particle);
+        }
+
+        // ========== HEADER SCROLL ==========
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // ========== MOBILE MENU ==========
+        document.getElementById('mobile-toggle').addEventListener('click', () => {
+            document.getElementById('nav-menu').classList.toggle('active');
+        });
+
+        // ========== CONTACT FORM ==========
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            // mailto will handle it, but we can also open WhatsApp as alternative
+            // Let the form submit normally via mailto
+        });
+
+        // Smooth close mobile menu on link click
+        document.querySelectorAll('#nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-menu').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
